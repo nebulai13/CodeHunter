@@ -1,0 +1,196 @@
+Metadata-Version: 2.4
+Name: codehunter
+Version: 1.0.0
+Summary: Intelligent code snippet discovery & context-aware assistant
+Author: CodeHunter Team
+License: MIT
+Keywords: code,search,snippets,developer-tools,repl
+Classifier: Development Status :: 4 - Beta
+Classifier: Environment :: Console
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Software Development :: Libraries
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: rich>=13.0.0
+Requires-Dist: prompt-toolkit>=3.0.0
+Requires-Dist: click>=8.0.0
+Requires-Dist: httpx>=0.25.0
+Requires-Dist: pyyaml>=6.0.0
+Requires-Dist: pyperclip>=1.8.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.21.0; extra == "dev"
+
+# CodeHunter
+
+🔍 **Intelligent Code Snippet Discovery & Context-Aware Assistant**
+
+CodeHunter is a terminal-based intelligent code discovery platform that helps you find and integrate code snippets seamlessly into your workflow.
+
+## Features
+
+- **Multi-Language Support**: Java, Python, JavaScript, TypeScript, Go, Rust, C#, C++, PHP, Ruby, Kotlin, Swift
+- **Smart Search**: Search GitHub and Stack Overflow for relevant code snippets
+- **Context-Aware**: Auto-detects your project's language, build system, and frameworks
+- **Interactive REPL**: Beautiful terminal UI with syntax highlighting
+- **Clickable Links**: Direct links to source code on GitHub and Stack Overflow
+- **Copy to Clipboard**: One-command snippet copying
+- **Easy Language Switching**: Switch between languages in multi-language projects
+
+## Installation
+
+```bash
+# Clone the repository
+cd CodeHunter
+
+# Install with pip
+pip install -e .
+
+# Or install dependencies manually
+pip install rich prompt-toolkit click httpx pyyaml pyperclip
+```
+
+## Quick Start
+
+```bash
+# Start the interactive REPL
+codehunter
+
+# Or initialize with a specific language
+codehunter init --language java
+
+# Quick search from command line
+codehunter search "sql database manager"
+```
+
+## REPL Commands
+
+### Search & Discovery
+```
+search <query>         Search for code snippets
+s <query>              Shortcut for search
+```
+
+### Result Actions
+```
+copy <n> / c<n>        Copy snippet #n to clipboard
+open <n> / o<n>        Open source URL in browser
+show <n> / s<n>        Show full code for snippet #n
+```
+
+### Language Management
+```
+lang                   Show current language
+lang <language>        Switch primary language
+lang add <language>    Add language to active list
+lang remove <language> Remove language from active
+lang list              List all available languages
+```
+
+### Context & Settings
+```
+context                Show project context
+context scan           Re-scan project files
+settings               Show current settings
+settings set <k> <v>   Set a configuration value
+settings reset         Reset to defaults
+```
+
+### Other
+```
+help                   Show help message
+clear                  Clear the screen
+quit / exit            Exit CodeHunter
+```
+
+## Example Session
+
+```
+$ codehunter
+
+╔═══════════════════════════════════════════════════════════╗
+║   ██████╗ ██████╗ ██████╗ ███████╗    ██╗  ██╗██╗   ██╗  ║
+║  ██╔════╝██╔═══██╗██╔══██╗██╔════╝    ██║  ██║██║   ██║  ║
+║  ██║     ██║   ██║██║  ██║█████╗█████╗███████║██║   ██║  ║
+║  ██║     ██║   ██║██║  ██║██╔══╝╚════╝██╔══██║██║   ██║  ║
+║  ╚██████╗╚██████╔╝██████╔╝███████╗    ██║  ██║╚██████╔╝  ║
+║   ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝    ╚═╝  ╚═╝ ╚═════╝   ║
+╚═══════════════════════════════════════════════════════════╝
+
+[Java] > search sql database manager for log files
+
+Searching for: sql database manager for log files
+Language: Java
+
+1. 🐙 [GitHub: spring-projects/spring-data-jpa] LogRepository.java (87% match)
+   #spring #jpa #database
+   Repository pattern for log management
+   ┌──────────────────────────────────────────────────────────┐
+   │ @Repository                                              │
+   │ public interface LogRepository extends JpaRepository... │
+   └──────────────────────────────────────────────────────────┘
+   https://github.com/spring-projects/...
+   [c1 copy] [o1 open] [s1 show full]
+
+[Java] > c1
+✓ Snippet #1 copied to clipboard
+
+[Java] > lang python
+✓ Switched to Python
+
+[Python] > search flask rest api
+...
+```
+
+## Configuration
+
+Configuration is stored in `~/.codehunter/config.yaml`:
+
+```yaml
+primary_language: java
+active_languages:
+  - java
+  - python
+search:
+  result_limit: 10
+  sources:
+    - github
+    - stackoverflow
+api_keys:
+  github: null  # Optional: for higher rate limits
+```
+
+## Supported Languages
+
+| Language | Extensions | Build Files |
+|----------|------------|-------------|
+| Java | .java | pom.xml, build.gradle |
+| Python | .py | requirements.txt, pyproject.toml |
+| JavaScript | .js, .jsx | package.json |
+| TypeScript | .ts, .tsx | tsconfig.json |
+| Go | .go | go.mod |
+| Rust | .rs | Cargo.toml |
+| C# | .cs | .csproj, .sln |
+| C++ | .cpp, .hpp | CMakeLists.txt |
+| PHP | .php | composer.json |
+| Ruby | .rb | Gemfile |
+| Kotlin | .kt | build.gradle.kts |
+| Swift | .swift | Package.swift |
+
+## API Rate Limits
+
+- **GitHub**: 60 requests/hour (unauthenticated), 5000/hour (with token)
+- **Stack Overflow**: 300 requests/day (unauthenticated)
+
+To increase GitHub rate limits, set your API token:
+```bash
+codehunter config --set api_keys.github YOUR_TOKEN
+```
+
+## License
+
+MIT License

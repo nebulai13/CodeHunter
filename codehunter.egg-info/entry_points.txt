@@ -1,0 +1,2 @@
+[console_scripts]
+codehunter = codehunter.cli:main
